@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 700px; margin: 60px auto; padding: 40px; text-align: center;">
+
+    <h1 style="color: #ba164d; text-shadow: 0 0 15px #d5e00e;">Quiz Completed!</h1>
+    <h2>Your Score: {{ score }} / {{ total }}</h2>
+
+    {% if score == total %}
+        <p style="font-size: 24px; color: #0b9e0b;">🎉 Excellent! You mastered this topic!</p>
+    {% elif score >= total * 0.7 %}
+        <p style="font-size: 24px; color: #3858e8;">👍 Good job! Keep learning!</p>
+    {% else %}
+        <p style="font-size: 35px; color: #f32e2ee0;">📚 Review the module and try again!</p>
+    {% endif %}
+
+    <br><br>
+    <hr style="margin: 30px 0;">
+    <h3 style="color: #9a1285;">Performance Details</h3>
+    <p><strong>Time Taken:</strong> {{ time_taken }} seconds</p>
+    <p><strong>Attempts:</strong> {{ attempts }}</p>
+    <p><strong>AI Feedback:</strong> {{ recommendation }}</p>
+    <!-- ================= AI OUTPUT ================= -->
+    {% if awareness_level %}
+        <hr style="margin: 30px 0;">
+        <h3 style="color: #9a1285;">🤖 AI Evaluation</h3>
+        <p><strong>Awareness Level:</strong> {{ awareness_level }}</p>
+        <p>{{ recommendation }}</p>
+    {% endif %}
+    <!-- ============================================= -->
+
+    <br><br>
+
+    <!-- ================= CERTIFICATE ================= -->
+    {% if percentage >= 50 %}
+        <a href="{{ url_for('certificate') }}">
+            <button style="
+                padding: 14px 40px;
+                background-color: #2c3e50;
+                color: white;
+                font-size: 16px;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;">
+                🎓 Generate Certificate
+            </button>
+        </a>
+        <p style="margin-top: 10px; color: green;">
+            Congratulations! You are eligible for a certificate.
+        </p>
+    {% endif %}
+    <!-- =============================================== -->
+
+    <br><br>
+
+    <a href="{{ url_for('dashboard') }}" class="module-btn"
+       style="display: inline-block; padding: 15px 40px;">
+       Back to Dashboard
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('quiz', module_id=module_id) }}" style="color: #e81cb5;">
+        Retake Quiz
+    </a>
+
+</div>
+{% endblock %}

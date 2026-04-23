@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>Dashboard</h1>
+
+    <p>Welcome, <strong>{{ user }}</strong> 👋</p>
+
+    <!-- Module Buttons Section -->
+    <div class="modules" style="text-align: center; margin: 40px 0;">
+        <a href="{{ url_for('module', module_id=1) }}" class="module-btn">Phishing Awareness</a><br><br>
+        <a href="{{ url_for('module', module_id=2) }}" class="module-btn">Password Security</a><br><br>
+        <a href="{{ url_for('module', module_id=3) }}" class="module-btn">Social Engineering</a><br><br>
+        <a href="{{ url_for('module', module_id=4) }}" class="module-btn">Safe Browsing</a><br><br>
+    </div>
+
+    <!-- Module Results Table -->
+    {% if modules %}
+    <h2 style="text-align: center; margin-top: 40px;">Module Quiz Results</h2>
+    <table style="margin: 20px auto; border-collapse: collapse; width: 90%; font-size: 15px;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="border: 1px solid #ddd; padding: 12px;">Module</th>
+                <th style="border: 1px solid #ddd; padding: 12px;">Score %</th>
+                <th style="border: 1px solid #ddd; padding: 12px;">Time (sec)</th>
+                <th style="border: 1px solid #ddd; padding: 12px;">Attempts</th>
+                <th style="border: 1px solid #ddd; padding: 12px;">Awareness</th>
+                <th style="border: 1px solid #ddd; padding: 12px;">Recommendation</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for module in modules %}
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">{{ module.title }}</td>
+                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">{{ module.percentage }}%</td>
+                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">{{ module.time_taken }}</td>
+                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">{{ module.attempts }}</td>
+                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;" class="{{ module.color }}">
+                    {{ module.awareness }}
+                </td>
+                <td style="border: 1px solid #ddd; padding: 10px;">{{ module.recommendation }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p style="text-align: center; font-weight: bold; font-size: 1.4em; margin-top: 30px;">
+        Overall Awareness: 
+        <span style="padding: 8px 16px; border-radius: 8px; color: white;
+            {% if overall_awareness == 'High Awareness' %}background: #27ae60;
+            {% elif overall_awareness == 'Medium Awareness' %}background: #e67e22;
+            {% else %}background: #c0392b;{% endif %}">
+            {{ overall_awareness }}
+        </span>
+    </p>
+    {% else %}
+    <p style="text-align: center; font-style: italic; margin-top: 40px; font-size: 18px;">
+        Complete a quiz in any module to see your results and AI evaluation.
+    </p>
+    {% endif %}
+
+    <ul style="max-width: 600px; margin: 40px auto; text-align: left; font-size: 16px;">
+        <li>✔ Cyber Security Awareness Modules</li>
+        <li>✔ Interactive Quizzes with AI Evaluation</li>
+        <li>✔ Progress Tracking with Time & Attempts</li>
+        <li>✔ Personalized Recommendations</li>
+        <li>✔ Certificate Generation</li>
+    </ul>
+
+    <br>
+    <div style="text-align: center;">
+        <a href="{{ url_for('logout') }}" style="color: #e74c3c; font-weight: bold; font-size: 18px;">Logout</a>
+    </div>
+
+</body>
+</html>

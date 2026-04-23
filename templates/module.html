@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 40px auto; padding: 40px;">
+    
+    <h1 style="text-align: center; color: #fce4ec; text-shadow: 0 0 15px #ec6cc8;">
+        {{ title }}
+    </h1>
+
+    <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 20px; backdrop-filter: blur(10px); line-height: 1.8; color: #0e0c0c;">
+        {{ content | safe }}
+    </div>
+
+    <br>
+
+    <!-- ✅ START QUIZ BUTTON -->
+    <div style="text-align:center; margin-top: 30px;">
+        <a href="{{ url_for('quiz', module_id=module_id) }}"
+           style="padding: 12px 25px; background:#ec6cc8; color:white;
+                  border-radius:8px; text-decoration:none; font-weight:bold;">
+            📝 Start Quiz
+        </a>
+    </div>
+
+    <br>
+
+    <!-- BACK BUTTON -->
+    <div style="text-align: center;">
+        <a href="{{ url_for('dashboard') }}"
+           style="display: inline-block; padding: 12px 30px; background: #ce93d8;
+                  color: white; border-radius: 15px; text-decoration: none; font-weight: bold;">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

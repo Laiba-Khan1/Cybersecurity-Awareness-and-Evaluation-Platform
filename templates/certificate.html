@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate of Completion</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: #090909;
+        }
+        .certificate {
+            width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            border: 10px solid #750468dc;
+            background: rgb(194, 214, 211);
+            text-align: center;
+        }
+        h1 {
+            font-size: 36px;
+        }
+        p {
+            font-size: 18px;
+        }
+        .name {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="certificate">
+    <h1>Certificate of Completion</h1>
+
+    <p>This is to certify that</p>
+
+    <div class="name">{{ username }}</div>
+
+    <p>
+        has successfully completed the
+        <b>Cybersecurity Awareness Program</b>
+    </p>
+
+    <p>
+        with a score of <b>{{ score }}%</b>
+    </p>
+
+    <br>
+
+    <p>Date: {{ date }}</p>
+
+    <p><b>AI-Based Cybersecurity Awareness Platform</b></p>
+
+    <button onclick="window.print()">Download / Print Certificate</button>
+</div>
+
+</body>
+</html>
